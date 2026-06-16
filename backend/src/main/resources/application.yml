@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: fin-advisor-client-portfolio
+  datasource:
+    url: jdbc:mysql://localhost:3306/fin_advisor?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: fin_user
+    password: fin_password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    mongodb:
+      uri: mongodb://root:root_password@localhost:27017/fin_advisor_notes?authSource=admin
+
+app:
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:3001
+
