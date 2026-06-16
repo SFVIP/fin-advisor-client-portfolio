@@ -21,6 +21,7 @@ export interface ClientSummary {
   firstName: string
   lastName: string
   email: string
+  phone: string
   riskLevel: RiskLevel
   totalPortfolioValue: number
 }

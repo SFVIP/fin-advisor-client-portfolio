@@ -22,7 +22,7 @@ const emptyForm = (): ClientRequest => ({
   email: '',
   phone: '',
   riskProfile: {
-    riskLevel: 'MODERATE',
+    riskLevel: 'CONSERVATIVE',
     investmentGoal: '',
     timeHorizonYears: 10
   }

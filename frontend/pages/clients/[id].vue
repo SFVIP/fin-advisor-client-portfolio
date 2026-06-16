@@ -104,6 +104,10 @@ const addNote = async (content: string) => {
           <strong>{{ client.email }}</strong>
         </div>
         <div>
+          <span>Phone No</span>
+          <strong>{{ client.phone }}</strong>
+        </div>
+        <div>
           <span>Risk Level</span>
           <strong>{{ client.riskProfile.riskLevel }}</strong>
         </div>

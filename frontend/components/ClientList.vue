@@ -22,6 +22,7 @@ const riskLabel = (riskLevel: RiskLevel) =>
         <tr>
           <th>Client</th>
           <th>Email</th>
+          <th>Phone No</th>
           <th>Risk</th>
           <th class="align-right">Portfolio</th>
         </tr>
@@ -34,6 +35,7 @@ const riskLabel = (riskLevel: RiskLevel) =>
             </NuxtLink>
           </td>
           <td>{{ client.email }}</td>
+          <td>{{ client.phone }}</td>
           <td>
             <span class="risk-pill" :class="`risk-pill--${client.riskLevel.toLowerCase()}`">
               {{ riskLabel(client.riskLevel) }}

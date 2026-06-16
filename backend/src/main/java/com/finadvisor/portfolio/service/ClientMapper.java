@@ -21,6 +21,7 @@ public class ClientMapper {
                 client.getFirstName(),
                 client.getLastName(),
                 client.getEmail(),
+                client.getPhone(),
                 client.getRiskProfile().getRiskLevel(),
                 totalValue(client.getPortfolio()));
     }

@@ -26,7 +26,7 @@ const formatter = new Intl.NumberFormat('en-MY', {
     </article>
 
     <article class="metric-card">
-      <span class="metric-card__label">Portfolio Value</span>
+      <span class="metric-card__label">Portfolio Total Value</span>
       <strong>{{ formatter.format(dashboard.totalPortfolioValue) }}</strong>
     </article>
 
