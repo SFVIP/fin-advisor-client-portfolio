@@ -1,0 +1,28 @@
+{
+  "name": "fin-advisor-client-portfolio-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck"
+  },
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "dependencies": {
+    "nuxt": "3.13.2",
+    "vue": "3.5.12",
+    "vue-router": "4.4.5"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "vue-tsc": "2.1.10"
+  },
+  "overrides": {
+    "nuxi": "3.13.2",
+    "nitropack": "2.9.7"
+  }
+}
