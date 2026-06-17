@@ -38,7 +38,7 @@ export interface Holding extends HoldingRequest {
 }
 
 export interface AdvisorNote {
-  id: string
+  id: number
   clientId: number
   content: string
   createdAt: string

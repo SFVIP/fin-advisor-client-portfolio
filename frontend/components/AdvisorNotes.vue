@@ -10,6 +10,7 @@ withDefaults(defineProps<{
 
 const emit = defineEmits<{
   add: [content: string]
+  delete: [noteId: number]
 }>()
 
 const content = ref('')
@@ -22,6 +23,8 @@ const submit = () => {
   emit('add', value)
   content.value = ''
 }
+
+const deleteNote = (noteId: number) => emit('delete', noteId)
 
 const formatDate = (value: string) =>
   new Intl.DateTimeFormat('en-MY', {
@@ -46,7 +49,12 @@ const formatDate = (value: string) =>
     <div class="notes-list">
       <article v-for="note in notes" :key="note.id" class="note-item">
         <p>{{ note.content }}</p>
-        <time :datetime="note.createdAt">{{ formatDate(note.createdAt) }}</time>
+        <div class="note-date-button">
+          <time :datetime="note.createdAt">{{ formatDate(note.createdAt) }}</time>
+          <button type="button" :disabled="busy" @click="deleteNote(note.id)">
+            Delete
+          </button>
+        </div>
       </article>
 
       <p v-if="notes.length === 0" class="empty-text">No notes yet</p>

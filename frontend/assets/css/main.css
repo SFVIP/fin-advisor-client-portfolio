@@ -9,6 +9,7 @@
   --primary: #0f766e;
   --primary-strong: #115e59;
   --secondary: #42526e;
+  --success: green;
   --danger: #b42318;
   --conservative: #2563eb;
   --moderate: #0f766e;
@@ -202,6 +203,10 @@ label span,
   color: var(--secondary);
 }
 
+.button--danger {
+  color: var(--danger)
+}
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -393,6 +398,13 @@ label span,
   margin: 0 0 0.4rem;
 }
 
+.note-date-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
 .summary-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -413,6 +425,11 @@ label span,
 .empty-text,
 .empty-cell {
   color: var(--muted);
+}
+
+.success-text {
+  color: var(--success);
+  font-weight: 800;
 }
 
 .error-text {

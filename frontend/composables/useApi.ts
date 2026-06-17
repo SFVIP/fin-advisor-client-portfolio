@@ -34,10 +34,18 @@ export const useApi = () => {
         method: 'POST',
         body: payload
       }),
+    deleteHolding: (clientId: number, holdingId: number) => 
+      request<void>(`/clients/${clientId}/holdings/${holdingId}`, {
+        method: 'DELETE',
+      }),
     addNote: (clientId: number, content: string) =>
       request<AdvisorNote>(`/clients/${clientId}/notes`, {
         method: 'POST',
         body: { content }
+      }),
+    deleteNote: (clientId: number, noteId: number) => 
+      request<void>(`/clients/${clientId}/node/${noteId}`, {
+        method: 'DELETE',
       })
   }
 }

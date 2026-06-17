@@ -6,14 +6,16 @@ const api = useApi()
 
 const clientId = computed(() => Number(route.params.id))
 
-const { data: client, pending, error, refresh } = await useAsyncData<ClientDetail>(
+const { data: client, pending, error } = await useAsyncData<ClientDetail>(
   `client-${clientId.value}`,
   () => api.getClient(clientId.value)
 )
 
 const savingClient = ref(false)
 const savingHolding = ref(false)
+const deletingHolding = ref(false)
 const savingNote = ref(false)
+const deletingNote = ref(false)
 const saveError = ref('')
 
 const editableClient = computed<ClientRequest | undefined>(() => {
@@ -40,13 +42,17 @@ const formatter = new Intl.NumberFormat('en-MY', {
   maximumFractionDigits: 0
 })
 
+const reloadClient = async () => {
+  client.value = await api.getClient(clientId.value)
+}
+
 const updateClient = async (payload: ClientRequest) => {
   savingClient.value = true
   saveError.value = ''
 
   try {
     await api.updateClient(clientId.value, payload)
-    await refresh()
+    await reloadClient()
   } catch {
     saveError.value = 'Unable to update client.'
   } finally {
@@ -60,11 +66,27 @@ const addHolding = async (payload: HoldingRequest) => {
 
   try {
     await api.addHolding(clientId.value, payload)
-    await refresh()
+    await reloadClient()
   } catch {
     saveError.value = 'Unable to add holding.'
   } finally {
     savingHolding.value = false
+  }
+}
+
+const deleteHolding = async (holdingId: number) => {
+  if (confirm("Are you sure you want to delete this holding?")) {
+    deletingHolding.value = true
+    saveError.value = ''
+
+    try {
+      await api.deleteHolding(clientId.value, holdingId)
+      await reloadClient()
+    } catch {
+      saveError.value = 'Unable to delete holding.'
+    } finally {
+      deletingHolding.value = false
+    }
   }
 }
 
@@ -74,11 +96,27 @@ const addNote = async (content: string) => {
 
   try {
     await api.addNote(clientId.value, content)
-    await refresh()
+    await reloadClient()
   } catch {
     saveError.value = 'Unable to add note.'
   } finally {
     savingNote.value = false
+  }
+}
+
+const deleteNote = async (noteId: number) => {
+  if (confirm("Are you sure you want to delete this note?")) {
+    deletingNote.value = true;
+    saveError.value = ''
+    
+    try {
+      await api.deleteNote(clientId.value, noteId)
+      await await reloadClient()
+    } catch {
+      saveError.value = 'Unable to delete note.'
+    } finally {
+      savingNote.value = false
+    }
   }
 }
 </script>
@@ -137,13 +175,15 @@ const addNote = async (content: string) => {
           :notes="client.latestNotes"
           :busy="savingNote"
           @add="addNote"
+          @delete="deleteNote"
         />
       </div>
 
       <PortfolioTable
         :holdings="client.holdings"
-        :busy="savingHolding"
+        :busy="savingHolding || deletingHolding"
         @add="addHolding"
+        @delete="deleteHolding"
       />
     </template>
   </div>

@@ -10,6 +10,7 @@ withDefaults(defineProps<{
 
 const emit = defineEmits<{
   add: [payload: HoldingRequest]
+  delete: [holdingId: number]
 }>()
 
 const productTypes: ProductType[] = ['FUND', 'ETF', 'STOCK', 'BOND', 'INSURANCE', 'CASH']
@@ -40,6 +41,10 @@ const addHolding = () => {
   form.marketValue = 0
   form.allocationPercentage = 0
 }
+
+const deleteHolding = (holdingId: number) => {
+  emit('delete', holdingId)
+}
 </script>
 
 <template>
@@ -56,6 +61,7 @@ const addHolding = () => {
             <th>Type</th>
             <th class="align-right">Market Value</th>
             <th class="align-right">Allocation</th>
+            <th class="align-right">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -64,9 +70,14 @@ const addHolding = () => {
             <td>{{ holding.productType }}</td>
             <td class="align-right">{{ formatter.format(holding.marketValue) }}</td>
             <td class="align-right">{{ holding.allocationPercentage }}%</td>
+            <td class="btn--danger align-right">
+              <button type="button" :disabled="busy" @click="deleteHolding(holding.id)">
+                Delete
+              </button>
+            </td>
           </tr>
           <tr v-if="holdings.length === 0">
-            <td colspan="4" class="empty-cell">No holdings yet</td>
+            <td colspan="5" class="empty-cell">No holdings yet</td>
           </tr>
         </tbody>
       </table>
@@ -87,4 +98,3 @@ const addHolding = () => {
     </form>
   </section>
 </template>
-

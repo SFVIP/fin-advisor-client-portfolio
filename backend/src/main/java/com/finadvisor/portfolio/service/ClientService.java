@@ -77,6 +77,15 @@ public class ClientService {
         clientRepository.save(client);
         return clientMapper.toHolding(holding);
     }
+    
+    @Transactional
+    public void deleteClientHolding(Long id, Long holdingId) {
+        Client client = getClientEntity(id);
+        Portfolio portfolio = client.getPortfolio();
+        List<PortfolioHolding> holdings = portfolio.getHoldings();
+        holdings.removeIf(holding -> holding.getId() == holdingId);
+        portfolio.setHoldings(holdings);
+    }
 
     @Transactional(readOnly = true)
     public void ensureClientExists(Long id) {
